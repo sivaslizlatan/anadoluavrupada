@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anadolu Kulüpleri Avrupa Arşivi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="badge">AVRUPA KUPALARI ARŞİVİ</div>
+      <h1>ANADOLU <span>AVRUPA'DA</span></h1>
+      <p class="subtitle">
+        Anadolu kulüplerinin Avrupa kupalarındaki eşleşmeleri, istatistikleri ve tarihi zaferleri.
+      </p>
+
+      <div class="summary-bar records-grid" id="recordsGrid">
+        <div class="record-card">
+          <span class="record-label">En Fazla Galibiyet</span>
+          <strong id="recordMostWinsTeam">-</strong>
+          <small id="recordMostWinsValue">-</small>
+        </div>
+        <div class="record-card">
+          <span class="record-label">En Farklı Galibiyet</span>
+          <strong id="recordBiggestWinScore">-</strong>
+          <small id="recordBiggestWinMeta">-</small>
+        </div>
+        <div class="record-card">
+          <span class="record-label">En Farklı Mağlubiyet</span>
+          <strong id="recordBiggestLossScore">-</strong>
+          <small id="recordBiggestLossMeta">-</small>
+        </div>
+        <div class="record-card">
+          <span class="record-label">En Çok Gol Atan</span>
+          <strong id="recordMostGoalsTeam">-</strong>
+          <small id="recordMostGoalsValue">-</small>
+        </div>
+        <div class="record-card">
+          <span class="record-label">Şampiyonlar Liginde Oynayanlar</span>
+          <strong id="recordUclCount">-</strong>
+          <small id="recordUclTeams">-</small>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Kulüp veya şehir ara (ör. Sivas, Bursa, Göztepe)..."
+          autocomplete="off"
+        />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="teams-grid" id="teamsGrid"></section>
+    <p class="no-result hidden" id="noResult">Aramanıza uygun kulüp bulunamadı.</p>
+  </main>
+
+  <div class="modal hidden" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="modalTeamName">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <button class="close-btn" id="closeModal" aria-label="Kapat">&times;</button>
+
+      <div class="modal-header">
+        <div class="modal-logo" id="modalLogo"></div>
+        <div class="modal-title-area">
+          <h2 id="modalTeamName"></h2>
+          <p class="modal-meta" id="modalTeamMeta"></p>
+          <span class="achievement-badge" id="modalBestAchievement"></span>
+        </div>
+      </div>
+
+      <div class="modal-stats" id="modalStats"></div>
+
+      <div class="modal-filters">
+        <select id="tournamentFilter" aria-label="Turnuva Filtresi">
+          <option value="all">Tüm Turnuvalar</option>
+        </select>
+        <select id="seasonFilter" aria-label="Sezon Filtresi">
+          <option value="all">Tüm Sezonlar</option>
+        </select>
+      </div>
+
+      <div class="matches-wrapper">
+        <table class="matches-table">
+          <thead>
+            <tr>
+              <th>Sezon</th>
+              <th>Turnuva</th>
+              <th>Tur</th>
+              <th>Karşılaşma</th>
+              <th>Sonuç</th>
+            </tr>
+          </thead>
+          <tbody id="matchesTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      Türkiye Kupa Müzesi • Anadolu Kulüpleri Avrupa Arşivi
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
